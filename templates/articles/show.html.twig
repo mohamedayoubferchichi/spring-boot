@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% block title %}Détails Article{% endblock %}
+{% block body %}
+<h2>Détails de l'article</h2>
+
+<ul class="list-group">
+    <li class="list-group-item"><strong>Nom:</strong> {{ article.nom }}</li>
+    <li class="list-group-item"><strong>Prix:</strong> {{ article.prix }}</li>
+    <li class="list-group-item"><strong>Catégorie:</strong> {{ article.category ? article.category.titre : 'N/A' }}</li>
+</ul>
+
+<div class="mt-3">
+    <a href="{{ path('article_edit', {'id': article.id}) }}" class="btn btn-primary">Modifier</a>
+    <a href="{{ path('article_manage') }}" class="btn btn-secondary">Retour</a>
+</div>
+
+{% endblock %}
